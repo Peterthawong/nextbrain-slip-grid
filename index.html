@@ -48,82 +48,132 @@
     ]
   }
   </script>
+  <link rel="icon" type="image/svg+xml" href="https://nextbrainth.com/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --border:#e2e8f0; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
-    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; gap:12px; flex-wrap:wrap; }
-    .brand { font-weight:700; color:var(--text); text-decoration:none; }
-    .nav a { color:var(--muted); text-decoration:none; margin-left:14px; font-size:14px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:20px; }
-    h1 { font-size:24px; margin:0 0 8px; }
-    .sub { color:var(--muted); margin:0 0 20px; font-size:15px; }
-    .badge { display:inline-block; background:#dcfce7; color:#166534; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:12px; }
-    .drop { display:block; width:100%; border:2px dashed #94a3b8; border-radius:12px; padding:28px 16px; text-align:center; background:#f1f5f9; cursor:pointer; }
-    .drop input { display:none; }
-    .controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:16px; }
-    select, button { padding:10px 14px; border-radius:8px; font-size:14px; }
-    select { border:1px solid var(--border); background:#fff; }
-    button.primary { background:var(--primary); color:#fff; border:none; font-weight:600; cursor:pointer; }
-    button.primary:disabled { opacity:0.5; cursor:not-allowed; }
-    button.ghost { background:#fff; border:1px solid var(--border); color:var(--text); cursor:pointer; }
-    .status { margin-top:12px; font-size:14px; color:var(--muted); }
-    .preview { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; margin-top:16px; }
-    .thumb { border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#fff; }
-    .thumb img { width:100%; height:110px; object-fit:cover; display:block; }
-    .thumb span { display:block; font-size:11px; padding:4px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
-    h2 { font-size:18px; margin:0 0 10px; }
-    .faq dt { font-weight:600; margin-top:12px; }
-    .faq dd { margin:4px 0 0; color:var(--muted); font-size:14px; }
-    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:28px; }
-    footer a { color:var(--primary); text-decoration:none; }
+    /* Design System เดียวกับ nextbrain-invoice */
+    :root {
+      --navy: #0f172a; --slate: #475569; --rule: #cbd5e1; --tint: #f8fafc;
+      --blue: #0369a1; --sky: #e0f2fe; --line: #06c755; --ok: #047857; --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--navy); font: 400 18px/1.55 Sarabun, "Noto Sans Thai", sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+    .nowrap { white-space: nowrap; }
+
+    /* หัวเว็บ */
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 20px; max-width: 960px; margin: 0 auto; padding: 10px 16px; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 21px; color: var(--navy); text-decoration: none; }
+    .brand b { color: #0284c7; }
+    .nav { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 16px; }
+    .nav a { color: var(--slate); padding: 9px 0; white-space: nowrap; }
+    .nav a[aria-current] { color: var(--navy); font-weight: 600; text-decoration: none; }
+    .intro { max-width: 960px; margin: 0 auto; padding: 4px 16px 16px; }
+    .intro h1 { font-size: clamp(25px, 6.4vw, 38px); line-height: 1.3; font-weight: 700; }
+    .intro p { color: var(--slate); }
+    .intro .trust { color: var(--ok); font-weight: 600; }
+
+    /* พื้นที่ทำงาน */
+    .tool { max-width: 960px; margin: 0 auto; }
+    .panel { padding: 16px; border-top: 4px solid var(--blue); }
+    .drop { position: relative; display: block; width: 100%; padding: 30px 16px; border: 2px dashed var(--blue); border-radius: 8px; background: var(--tint); text-align: center; cursor: pointer; }
+    .drop strong { display: block; color: var(--blue); font-size: 20px; }
+    .drop small, .drop .hint { font-size: 16px; color: var(--slate); overflow-wrap: anywhere; }
+    .drop:focus-within { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .btn { min-height: 52px; padding: 8px 20px; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; color: var(--navy); font-weight: 600; line-height: 1.25; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn:disabled { background: #e2e8f0; border-color: #e2e8f0; color: #64748b; cursor: not-allowed; }
+    .field > span, .field > label { display: block; font-size: 16px; color: var(--slate); margin-bottom: 2px; }
+    .field input, .field select { width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #94a3b8; border-radius: 6px; background-color: #fff; appearance: none; }
+    .status { min-height: 28px; margin-top: 10px; color: var(--slate); overflow-wrap: anywhere; }
+
+    /* เนื้อหาด้านล่าง */
+    .read { max-width: 760px; margin: 0 auto; padding: 36px 16px 24px; }
+    .read section { margin-bottom: 40px; }
+    .read h2 { font-size: 27px; line-height: 1.35; margin-bottom: 8px; }
+    .read h3, .read dt { font-size: 20px; font-weight: 700; margin-top: 20px; }
+    .read p, .read dd { margin: 0; color: #334155; }
+    .read dl { margin: 0; }
+    .cta { display: grid; gap: 16px; padding: 24px; margin-bottom: 40px; background: var(--sky); }
+    .cta h2 { font-size: 24px; margin: 0 0 4px; }
+    .cta-link { justify-self: start; display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; border-radius: 8px; background: var(--line); color: var(--navy); font-weight: 600; text-decoration: none; }
+    .foot { max-width: 760px; margin: 0 auto; padding: 16px 16px 36px; font-size: 16px; color: var(--slate); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .foot nav a { padding: 8px 0; }
+
+    /* ตัวเลือกและรูปที่เลือกไว้ */
+    .controls { display: grid; gap: 10px; margin-top: 14px; }
+    .field select {
+      padding-right: 32px; text-overflow: ellipsis; background-repeat: no-repeat; background-size: 6px 6px; background-position: right 17px center, right 11px center;
+      background-image: linear-gradient(45deg, transparent 50%, var(--slate) 50%), linear-gradient(-45deg, transparent 50%, var(--slate) 50%);
+    }
+    .preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 10px; }
+    .thumb { min-width: 0; border: 1px solid var(--rule); background: #fff; }
+    .thumb img { display: block; width: 100%; height: 130px; object-fit: contain; background: var(--tint); }
+    .thumb span { display: block; padding: 3px 6px; font-size: 15px; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (min-width: 700px) {
+      .panel { margin: 0 16px; padding: 20px 0; }
+      .controls { grid-template-columns: 1fr auto auto; align-items: end; }
+      .btn { min-height: 48px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="https://nextbrainth.com/">Next Brain Tools</a>
-      <nav class="nav">
-        <a href="https://nextbrainth.com/tools/pdf">รวม/แยก PDF</a>
-        <a href="https://nextbrainth.com/">หน้าหลัก</a>
-      </nav>
-    </header>
+  <header class="top">
+    <a class="brand" href="https://nextbrainth.com"><svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="nextbrainGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs><line x1="18" y1="20" x2="32" y2="32" stroke="url(#nextbrainGrad)" stroke-width="1.5" opacity="0.5"/><line x1="18" y1="44" x2="32" y2="32" stroke="url(#nextbrainGrad)" stroke-width="1.5" opacity="0.5"/><line x1="32" y1="32" x2="46" y2="20" stroke="url(#nextbrainGrad)" stroke-width="1.5" opacity="0.5"/><line x1="32" y1="32" x2="46" y2="44" stroke="url(#nextbrainGrad)" stroke-width="1.5" opacity="0.5"/><line x1="18" y1="20" x2="18" y2="44" stroke="url(#nextbrainGrad)" stroke-width="1" opacity="0.3"/><line x1="46" y1="20" x2="46" y2="44" stroke="url(#nextbrainGrad)" stroke-width="1" opacity="0.3"/><circle cx="18" cy="20" r="4" fill="url(#nextbrainGrad)"/><circle cx="18" cy="44" r="4" fill="url(#nextbrainGrad)"/><circle cx="46" cy="20" r="4" fill="url(#nextbrainGrad)"/><circle cx="46" cy="44" r="4" fill="url(#nextbrainGrad)"/><circle cx="32" cy="32" r="6" fill="white" stroke="url(#nextbrainGrad)" stroke-width="2.5"/><circle cx="32" cy="32" r="2" fill="#14b8a6"/></svg><span>Next <b>Brain</b></span></a>
+    <nav class="nav" aria-label="เครื่องมือ">
+      <a href="https://nextbrainth.com">หน้าหลัก</a>
+      <a href="https://nextbrainth.com/tools/pdf">รวม/แยก PDF</a>
+      <a href="https://nextbrainth.com/tools/slip-grid" aria-current="page">รวมสลิปลง A4</a>
+      <a href="https://nextbrainth.com/tools/invoice">ออกใบแจ้งหนี้ ใบเสร็จ</a>
+    </nav>
+  </header>
 
-    <div class="card">
-      <span class="badge">ทำงานในเบราว์เซอร์ 100% • ไม่เก็บไฟล์ • ฟรี</span>
-      <h1>รวมรูปสลิป / บิล ลงกระดาษ A4 อัตโนมัติ</h1>
-      <p class="sub">ลากรูปสลิปโอนเงินหรือใบเสร็จหลายรูปเข้ามา เลือกขนาดตาราง แล้วดาวน์โหลดเป็นไฟล์ PDF ส่งให้ฝ่ายบัญชีหรือสั่งปรินต์ได้ทันที</p>
+  <main>
+    <div class="intro">
+      <h1>รวมรูปสลิป / บิล <span class="nowrap">ลงกระดาษ A4</span> <span class="nowrap">อัตโนมัติ</span></h1>
+      <p>ลากรูปสลิปโอนเงินหรือใบเสร็จหลายรูปเข้ามา เลือกขนาดตาราง แล้วดาวน์โหลดเป็นไฟล์ PDF ส่งให้ฝ่ายบัญชีหรือสั่งปรินต์ได้ทันที</p>
+      <p class="trust">ทำงานในเบราว์เซอร์ 100% ไม่เก็บไฟล์ ฟรี</p>
+    </div>
 
-      <label class="drop" id="dropZone">
-        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple />
-        <strong>คลิกเพื่อเลือกรูปสลิป / บิล</strong> (JPG, PNG, WebP เลือกได้หลายไฟล์พร้อมกัน)<br />
-        <small style="color:#64748b">ข้อมูลจะถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่อัปโหลดขึ้นเซิร์ฟเวอร์</small>
-      </label>
-
-      <div class="controls">
-        <label>การจัดวางต่อหน้า A4:
-          <select id="layout">
-            <option value="2x2">2 × 2 (4 รูป / หน้า — ชัดสุด)</option>
-            <option value="2x3">2 × 3 (6 รูป / หน้า)</option>
-            <option value="3x3">3 × 3 (9 รูป / หน้า — ประหยัดกระดาษ)</option>
-          </select>
+    <div class="tool">
+      <section class="panel" aria-label="รวมรูปสลิปลง A4">
+        <label class="drop" id="dropZone">
+          <input type="file" id="fileInput" class="file-input" accept="image/png,image/jpeg,image/webp" multiple />
+          <strong>คลิกเพื่อเลือกรูปสลิป / บิล</strong> JPG, PNG, WebP เลือกได้หลายไฟล์พร้อมกัน<br />
+          <small>ข้อมูลจะถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่อัปโหลดขึ้นเซิร์ฟเวอร์</small>
         </label>
-        <button class="primary" id="buildBtn" disabled>สร้างและดาวน์โหลด PDF</button>
-        <button class="ghost" id="clearBtn" disabled>ล้างรายการ</button>
-      </div>
-      <div class="status" id="status">ยังไม่ได้เลือกรูป</div>
-      <div class="preview" id="preview"></div>
+        <div class="controls">
+          <label class="field"><span>การจัดวางต่อหน้า A4</span>
+            <select id="layout">
+              <option value="2x2">2 × 2 (4 รูป / หน้า — ชัดสุด)</option>
+              <option value="2x3">2 × 3 (6 รูป / หน้า)</option>
+              <option value="3x3">3 × 3 (9 รูป / หน้า — ประหยัดกระดาษ)</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" id="buildBtn" disabled>สร้างและดาวน์โหลด PDF</button>
+          <button type="button" class="btn" id="clearBtn" disabled>ล้างรายการ</button>
+        </div>
+        <div class="status" id="status" role="status">ยังไม่ได้เลือกรูป</div>
+        <div class="preview" id="preview"></div>
+      </section>
     </div>
 
-    <div class="card">
+    <div class="read">
+    <section>
       <h2>เหมาะกับงานแบบไหน?</h2>
-      <p class="sub" style="margin-bottom:0">
-        เหมาะสำหรับร้านค้าออนไลน์ (Shopee, TikTok Shop, Lazada) และสำนักงานบัญชีที่ต้องรวมรูปสลิปโอนเงินหรือใบเสร็จรายเดือนลงกระดาษ A4 เพื่อใช้ประกอบการลงบัญชี ยื่นภาษี หรือเก็บเป็นแฟ้มเอกสารประจำเดือน โดยไม่ต้องเสียเวลานั่งลากรูปจัดหน้าทีละใบใน Word
-      </p>
-    </div>
+      <p>เหมาะสำหรับร้านค้าออนไลน์ (Shopee, TikTok Shop, Lazada) และสำนักงานบัญชีที่ต้องรวมรูปสลิปโอนเงินหรือใบเสร็จรายเดือนลงกระดาษ A4 เพื่อใช้ประกอบการลงบัญชี ยื่นภาษี หรือเก็บเป็นแฟ้มเอกสารประจำเดือน โดยไม่ต้องเสียเวลานั่งลากรูปจัดหน้าทีละใบใน Word</p>
+    </section>
 
-    <div class="card faq">
+    <section>
       <h2>คำถามที่พบบ่อย</h2>
       <dl>
         <dt>ไฟล์สลิปและใบเสร็จจะถูกเก็บไว้บนเว็บหรือไม่?</dt>
@@ -131,13 +181,25 @@
         <dt>รองรับรูปเกิน 4 หรือ 9 รูปหรือไม่?</dt>
         <dd>รองรับครับ ระบบจะเรียงรูปตามลำดับและสร้างหน้า A4 หน้าถัดไปให้โดยอัตโนมัติในไฟล์ PDF เดียวกัน</dd>
       </dl>
-    </div>
+    </section>
 
-    <footer>
-      พัฒนาโดย <a href="https://nextbrainth.com/">Next Brain</a> •
-      <a href="https://nextbrainth.com/tools/pdf">เครื่องมือรวม/แยก PDF ฟรี</a>
-    </footer>
-  </div>
+    <aside class="cta">
+      <div><h2>มีสลิปหรือบิลต้องจัดการทุกเดือนใช่ไหม?</h2>
+      <p>ให้ Next Brain ช่วยรวมไฟล์ จัดข้อมูลลง Excel และวางระบบอัตโนมัติให้ร้านคุณ</p></div>
+      <a class="cta-link" href="https://line.me/R/ti/p/@369ttuik" target="_blank" rel="noopener">ทัก LINE @369ttuik</a>
+    </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>พัฒนาโดย Next Brain เครื่องมือจัดการเอกสารและข้อมูลสำหรับธุรกิจไทย</p>
+    <nav aria-label="ลิงก์ท้ายหน้า">
+      <a href="https://nextbrainth.com">หน้าหลัก</a>
+      <a href="https://nextbrainth.com/tools/pdf">รวม/แยก PDF</a>
+      <a href="https://nextbrainth.com/tools/slip-grid">รวมสลิปลง A4</a>
+      <a href="https://nextbrainth.com/tools/invoice">ออกใบแจ้งหนี้ ใบเสร็จ</a>
+    </nav>
+  </footer>
 
   <script>
     const fileInput = document.getElementById('fileInput');
